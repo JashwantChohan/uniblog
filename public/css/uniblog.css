@@ -1,0 +1,102 @@
+/* ==========================================================
+   UniBlog theme
+   Turns Bootstrap's default look into our design system
+   (designs/uniblog-design-system.md).
+   This file must load AFTER Bootstrap so our rules win.
+   ========================================================== */
+
+/* ---------- 1. Theme variables ---------- */
+:root {
+    /* Main colour: deep blue */
+    --bs-primary: #00236F;
+    --bs-primary-rgb: 0, 35, 111;
+
+    /* Text colours */
+    --bs-body-color: #1A1B21;        /* normal text */
+    --bs-secondary-color: #444651;   /* muted text (text-muted) */
+
+    /* Links */
+    --bs-link-color: #00236F;
+    --bs-link-color-rgb: 0, 35, 111;
+    --bs-link-hover-color: #1E3A8A;
+    --bs-link-hover-color-rgb: 30, 58, 138;
+
+    /* Borders and corners */
+    --bs-border-color: #C5C5D3;
+    --bs-border-radius: 8px;      /* buttons and inputs */
+    --bs-border-radius-lg: 12px;  /* large elements */
+
+    /* Text font */
+    --bs-body-font-family: 'Lato', sans-serif;
+}
+
+/* ---------- 2. Heading font ---------- */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.navbar-brand {
+    font-family: 'Wix Madefor Display', sans-serif;
+    font-weight: 700;
+}
+
+/* ---------- 3. Buttons ---------- */
+.btn-primary {
+    --bs-btn-bg: #00236F;
+    --bs-btn-border-color: #00236F;
+    --bs-btn-hover-bg: #1E3A8A;
+    --bs-btn-hover-border-color: #1E3A8A;
+    --bs-btn-active-bg: #1E3A8A;
+    --bs-btn-active-border-color: #1E3A8A;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #00236F;
+    --bs-btn-border-color: #00236F;
+    --bs-btn-hover-bg: #00236F;
+    --bs-btn-hover-border-color: #00236F;
+    --bs-btn-active-bg: #00236F;
+    --bs-btn-active-border-color: #00236F;
+}
+
+/* Our own amber button for main actions, like "Start Writing" */
+.btn-accent {
+    --bs-btn-color: #663500;
+    --bs-btn-bg: #FE932C;
+    --bs-btn-border-color: #FE932C;
+    --bs-btn-hover-color: #663500;
+    --bs-btn-hover-bg: #F08519;
+    --bs-btn-hover-border-color: #F08519;
+    --bs-btn-active-color: #663500;
+    --bs-btn-active-bg: #F08519;
+    --bs-btn-active-border-color: #F08519;
+}
+
+/* ---------- 4. Form inputs ---------- */
+.form-control:focus,
+.form-select:focus {
+    border-color: #00236F;
+    box-shadow: 0 0 0 0.25rem rgba(0, 35, 111, 0.15);
+}
+
+/* ---------- 5. Cards ---------- */
+.card {
+    --bs-card-border-radius: 12px;
+    --bs-card-border-color: #C5C5D3;
+}
+
+/* ---------- 6. UniBlog helper classes ---------- */
+/* Light grey background for banners and the footer */
+.bg-surface {
+    background-color: #F4F3FA;
+}
+
+/* Blue square behind the logo icon */
+.brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: #00236F;
+    color: #FFFFFF;
+}
