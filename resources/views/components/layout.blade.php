@@ -53,6 +53,11 @@
 
     <!-- Each page's content goes here -->
     <main class="container py-4">
+        <!-- Success message (shown once, after an action like registering) -->
+        @if (session('success'))
+            <div class="alert alert-success">{{ session('success') }}</div>
+        @endif
+
         {{ $slot }}
     </main>
 

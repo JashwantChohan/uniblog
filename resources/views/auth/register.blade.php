@@ -19,17 +19,26 @@
 
                         <div class="mb-3">
                             <label for="name" class="form-label fw-bold small">Full Name</label>
-                            <input type="text" class="form-control" id="name" name="name" placeholder="Alex Lin">
+                            <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name') }}" placeholder="Alex Lin">
+                            @error('name')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
 
                         <div class="mb-3">
                             <label for="email" class="form-label fw-bold small">Email</label>
-                            <input type="email" class="form-control" id="email" name="email" placeholder="you@university.edu">
+                            <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" value="{{ old('email') }}" placeholder="you@university.edu">
+                            @error('email')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
 
                         <div class="mb-3">
                             <label for="password" class="form-label fw-bold small">Password</label>
-                            <input type="password" class="form-control" id="password" name="password" placeholder="Create a password">
+                            <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" placeholder="Create a password">
+                            @error('password')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
 
                         <div class="mb-4">
