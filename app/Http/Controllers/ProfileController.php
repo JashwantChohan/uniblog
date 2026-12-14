@@ -19,7 +19,7 @@ class ProfileController extends Controller
         }
 
         // This user's posts, newest first (with() avoids the N+1 problem)
-        $posts = $user->posts()->with(['user', 'category'])->latest()->get();
+        $posts = $user->posts()->with(['user', 'category'])->withCount('comments')->latest()->get();
 
         return view('profile.show', ['user' => $user, 'posts' => $posts]);
     }

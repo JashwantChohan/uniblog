@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
@@ -41,9 +43,23 @@ Route::middleware('auth')->group(function () {
     Route::get('/posts/{post}/edit', [PostController::class, 'edit'])->name('posts.edit');
     Route::put('/posts/{post}', [PostController::class, 'update'])->name('posts.update');
     Route::delete('/posts/{post}', [PostController::class, 'destroy'])->name('posts.destroy');
+
+    // Comments: write and delete (CommentPolicy decides WHO may)
+    // The {post} in the URL tells us which post the comment belongs to
+    Route::post('/posts/{post}/comments', [CommentController::class, 'store'])->name('comments.store');
+    Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
 });
 
 // ---------- Only for administrators ----------
-Route::middleware(['auth', 'admin'])->group(function () {
-    Route::get('/admin', [AdminController::class, 'index'])->name('admin.dashboard');
+// prefix('admin'): every URL inside starts with /admin
+// name('admin.'):  every route name inside starts with admin.
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    // /admin  →  admin.dashboard
+    Route::get('/', [AdminController::class, 'index'])->name('dashboard');
+
+    // One line creates the routes for index, store, edit, update and destroy
+    // (/admin/categories, /admin/categories/{category}/edit, ...).
+    // We don't need "create" (the add form is on the list page) or "show".
+    // See them all with: php artisan route:list --path=admin
+    Route::resource('categories', CategoryController::class)->except(['create', 'show']);
 });

@@ -23,6 +23,11 @@
                 <div class="fw-bold">{{ $post->user->name }}</div>
                 <div class="text-muted">{{ $post->created_at->format('M j, Y') }}</div>
             </div>
+
+            {{-- Number of comments: comments_count comes from withCount('comments') in the controller --}}
+            <span class="ms-auto small text-muted" title="Comments">
+                <i class="bi bi-chat me-1"></i>{{ $post->comments_count }}
+            </span>
         </div>
     </div>
 </div>

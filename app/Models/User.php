@@ -40,6 +40,14 @@ class User extends Authenticatable
     }
 
     /**
+     * A user has many comments (the comments they wrote).
+     */
+    public function comments(): HasMany
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    /**
      * Check if this user is an administrator.
      */
     public function isAdmin(): bool

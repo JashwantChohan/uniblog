@@ -138,3 +138,28 @@ h1, h2, h3, h4, h5, h6,
     background-color: #00236F;
     color: #FFFFFF;
 }
+
+/* ---------- 7. Admin layout ---------- */
+/* On large screens the sidebar has a fixed width (on phones it's full width, on top) */
+@media (min-width: 992px) {
+    .admin-sidebar {
+        width: 250px;
+        flex-shrink: 0;
+    }
+}
+
+/* Sidebar links: dark grey, rounded, light background on hover */
+.admin-sidebar .nav-link {
+    color: #444651;
+    border-radius: 8px;
+}
+
+.admin-sidebar .nav-link:hover {
+    background-color: #F4F3FA;
+}
+
+/* The page you're on: white text on deep blue (like the design) */
+.admin-sidebar .nav-link.active {
+    background-color: #00236F;
+    color: #FFFFFF;
+}

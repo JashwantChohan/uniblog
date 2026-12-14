@@ -1,8 +1,9 @@
-<x-layout>
-    <h1 class="h2 mb-3">Admin Dashboard</h1>
+<x-admin-layout>
+    <h1 class="h2 mb-1">Dashboard</h1>
+    <p class="text-muted mb-4">Overview of student activity, published articles, and moderation queues.</p>
 
     <div class="alert alert-info mb-0">
-        <i class="bi bi-shield-lock me-1"></i>
-        Only administrators can see this page. The full dashboard (statistics, managing users, posts and categories) is built in Phase 5.
+        <i class="bi bi-info-circle me-1"></i>
+        The statistics cards and the Recent Posts table are built in Phase 5. For now, you can manage categories from the sidebar.
     </div>
-</x-layout>
+</x-admin-layout>

@@ -13,7 +13,8 @@ class PostController extends Controller
     public function index()
     {
         // with() loads all authors and categories at once (avoids the N+1 problem)
-        $posts = Post::with(['user', 'category'])->latest()->paginate(9);
+        // withCount('comments') adds $post->comments_count for the card
+        $posts = Post::with(['user', 'category'])->withCount('comments')->latest()->paginate(9);
 
         return view('home', ['posts' => $posts]);
     }
@@ -47,6 +48,10 @@ class PostController extends Controller
     // Show one post, e.g. /posts/5
     public function show(Post $post)
     {
+        // Load the comments AND each comment's author in 2 queries (avoids the N+1 problem).
+        // The dot means: the comments, and for each comment its user.
+        $post->load('comments.user');
+
         return view('posts.show', ['post' => $post]);
     }
 

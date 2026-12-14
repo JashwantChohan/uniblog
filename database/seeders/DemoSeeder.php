@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Category;
+use App\Models\Comment;
 use App\Models\Post;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -11,7 +12,7 @@ use Illuminate\Support\Facades\Hash;
 class DemoSeeder extends Seeder
 {
     /**
-     * Fill the site with realistic demo users and articles.
+     * Fill the site with realistic demo users, articles and comments.
      * Run it with: php artisan db:seed --class=DemoSeeder
      *
      * Safe to run more than once: firstOrCreate() never makes duplicates.
@@ -60,6 +61,55 @@ class DemoSeeder extends Seeder
                 ]
             );
         }
+
+        // 3. Create the demo comments: 0 to 3 per post, written by the OTHER demo users
+        $demoUsers = User::whereIn('email', array_column($this->users(), 'email'))->orderBy('id')->get();
+        $texts = $this->commentTexts();
+
+        foreach ($this->posts() as $postNumber => $data) {
+            $post = Post::where('title', $data['title'])->first();
+
+            // The demo users who did NOT write this post (nobody comments on their own article)
+            $others = $demoUsers->where('id', '!=', $post->user_id)->values();
+
+            // A fixed pattern instead of random choices, so running the seeder again
+            // finds the same comments (and firstOrCreate creates nothing new).
+            // % means "remainder": 0 % 4 = 0, 1 % 4 = 1, ... 4 % 4 = 0 again.
+            $howMany = $postNumber % 4;   // 0, 1, 2, 3, 0, 1, 2, 3, ...
+
+            for ($i = 0; $i < $howMany; $i++) {
+                // A few hours after the post was published
+                $date = $post->created_at->copy()->addHours(($i + 1) * 5);
+
+                Comment::firstOrCreate(
+                    [
+                        'post_id' => $post->id,
+                        'user_id' => $others[($postNumber + $i) % $others->count()]->id,
+                        'body' => $texts[($postNumber + $i) % count($texts)],
+                    ],
+                    ['created_at' => $date, 'updated_at' => $date]
+                );
+            }
+        }
+    }
+
+    /**
+     * Comment texts that fit any article.
+     */
+    private function commentTexts(): array
+    {
+        return [
+            "This is really helpful, thanks for sharing!",
+            "I wish I had read this in my first year.",
+            "Saving this for exam season.",
+            "Great tips. The second point worked really well for me too.",
+            "Do you have any websites or books you'd recommend to learn more?",
+            "Clear and easy to follow. Thank you for writing this!",
+            "I tried something similar last semester and it made a big difference.",
+            "Sharing this with my study group right now.",
+            "Interesting! I had never thought about it this way.",
+            "Thanks! Could you write a follow-up with more examples?",
+        ];
     }
 
     /**
