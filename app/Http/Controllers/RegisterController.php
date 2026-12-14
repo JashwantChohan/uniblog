@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class RegisterController extends Controller
@@ -26,13 +27,16 @@ class RegisterController extends Controller
         ]);
 
         // 2. Save the user in the users table, with a hashed password
-        User::create([
+        $user = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
         ]);
 
-        // 3. Go to the homepage with a success message
+        // 3. Log the new user in straight away
+        Auth::login($user);
+
+        // 4. Go to the homepage with a success message
         return redirect()->route('home')
             ->with('success', 'Your account has been created. Welcome to UniBlog!');
     }

@@ -40,13 +40,38 @@
                     <li class="nav-item">
                         <a class="nav-link" href="/">Home</a>
                     </li>
+
+                    <!-- Admin link: only administrators see it -->
+                    @auth
+                        @if (auth()->user()->isAdmin())
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('admin.dashboard') }}">Admin</a>
+                            </li>
+                        @endif
+                    @endauth
                 </ul>
 
-                <!-- Login and Register buttons -->
-                <div class="d-flex gap-2 mt-2 mt-lg-0">
-                    <a class="btn btn-outline-primary btn-sm" href="#">Login</a>
-                    <a class="btn btn-primary btn-sm" href="{{ route('register') }}">Register</a>
-                </div>
+                @auth
+                    <!-- Logged in: show the user's picture and name, and a Logout button -->
+                    <div class="d-flex align-items-center gap-3 mt-2 mt-lg-0">
+                        {{-- condition ? A : B means "if the condition is true use A, otherwise B".
+                             The admin has no public profile, so their name opens Edit Profile (account settings). --}}
+                        <a href="{{ auth()->user()->isAdmin() ? route('profile.edit') : route('profile.show', auth()->user()) }}" class="d-flex align-items-center gap-2 text-decoration-none small">
+                            <x-avatar :user="auth()->user()" :size="32" />
+                            <span>{{ auth()->user()->name }}</span>
+                        </a>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="btn btn-outline-primary btn-sm">Logout</button>
+                        </form>
+                    </div>
+                @else
+                    <!-- Not logged in: show Login and Register buttons -->
+                    <div class="d-flex gap-2 mt-2 mt-lg-0">
+                        <a class="btn btn-outline-primary btn-sm" href="{{ route('login') }}">Login</a>
+                        <a class="btn btn-primary btn-sm" href="{{ route('register') }}">Register</a>
+                    </div>
+                @endauth
             </div>
         </div>
     </nav>

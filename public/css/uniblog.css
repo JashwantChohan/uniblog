@@ -89,6 +89,44 @@ h1, h2, h3, h4, h5, h6,
     background-color: #F4F3FA;
 }
 
+/* Circle with the user's first letter, used when there is no profile picture */
+.avatar-placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #1E3A8A;
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+/* Soft amber pill badge, e.g. "Admin" (and category badges later) */
+.badge-soft {
+    background-color: #FFEDE3;
+    color: #904D00;
+}
+
+/* Keep the line breaks the user typed, e.g. in a bio or an article */
+.text-pre-line {
+    white-space: pre-line;
+}
+
+/* Article cards: a soft shadow and blue border when you hover over them */
+.post-card {
+    transition: box-shadow 150ms ease-out, border-color 150ms ease-out;
+}
+
+.post-card:hover {
+    border-color: #00236F;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+}
+
+/* The article text on the single post page: larger and easier to read */
+.post-body {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
 /* Blue square behind the logo icon */
 .brand-icon {
     display: inline-flex;

@@ -11,7 +11,7 @@
                             <span class="h5 mb-0 text-primary">UniBlog</span>
                         </div>
                         <h1 class="h3 mb-1">Join UniBlog</h1>
-                        <p class="text-muted small mb-0">Create your student account to publish articles and comment.</p>
+                        <p class="text-muted small mb-0">Create your account to publish articles and comment.</p>
                     </div>
 
                     <form method="POST" action="{{ route('register') }}">
@@ -52,7 +52,7 @@
                     <hr class="my-4">
 
                     <p class="text-center small mb-0">
-                        Already have an account? <a href="#" class="fw-bold text-decoration-none">Log in</a>
+                        Already have an account? <a href="{{ route('login') }}" class="fw-bold text-decoration-none">Log in</a>
                     </p>
                 </div>
             </div>

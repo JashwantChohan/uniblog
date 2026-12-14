@@ -1,0 +1,53 @@
+<x-layout>
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm">
+                <div class="card-body p-4 p-md-5">
+
+                    <!-- Logo, title and subtitle -->
+                    <div class="text-center mb-4">
+                        <div class="d-inline-flex align-items-center gap-2 mb-3">
+                            <span class="brand-icon"><i class="bi bi-mortarboard-fill"></i></span>
+                            <span class="h5 mb-0 text-primary">UniBlog</span>
+                        </div>
+                        <h1 class="h3 mb-1">Welcome back</h1>
+                        <p class="text-muted small mb-0">Log in to write articles and join the discussion.</p>
+                    </div>
+
+                    <form method="POST" action="{{ route('login') }}">
+                        @csrf
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-bold small">Email</label>
+                            <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" value="{{ old('email') }}" placeholder="you@university.edu">
+                            @error('email')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label fw-bold small">Password</label>
+                            <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" placeholder="Enter your password">
+                            @error('password')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="remember" name="remember">
+                            <label class="form-check-label small" for="remember">Remember me</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Log In</button>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <p class="text-center small mb-0">
+                        Don't have an account? <a href="{{ route('register') }}" class="fw-bold text-decoration-none">Register</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</x-layout>
