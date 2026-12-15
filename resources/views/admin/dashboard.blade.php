@@ -2,8 +2,30 @@
     <h1 class="h2 mb-1">Dashboard</h1>
     <p class="text-muted mb-4">Overview of student activity, published articles, and moderation queues.</p>
 
-    <div class="alert alert-info mb-0">
-        <i class="bi bi-info-circle me-1"></i>
-        The statistics cards and the Recent Posts table are built in Phase 5. For now, you can manage categories from the sidebar.
+    <!-- Statistics: 1 per row on phones, 2 on tablets, 4 on large screens -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 mb-4">
+        <div class="col">
+            <x-stat-card label="Total Users" :value="$totalUsers" icon="bi-people" />
+        </div>
+        <div class="col">
+            <x-stat-card label="Total Posts" :value="$totalPosts" icon="bi-file-text" color="amber" />
+        </div>
+        <div class="col">
+            <x-stat-card label="Total Comments" :value="$totalComments" icon="bi-chat-left-text" />
+        </div>
+        <div class="col">
+            <x-stat-card label="Total Categories" :value="$totalCategories" icon="bi-tags" color="amber" />
+        </div>
+    </div>
+
+    <!-- Recent posts -->
+    <div class="card shadow-sm overflow-hidden">
+        <div class="d-flex align-items-center justify-content-between p-4 border-bottom">
+            <h2 class="h5 mb-0">Recent Posts</h2>
+            <a href="{{ route('admin.posts.index') }}" class="small">View all</a>
+        </div>
+
+        {{-- The same table as the Posts page, with only the 5 newest posts --}}
+        @include('admin.posts.table', ['posts' => $recentPosts])
     </div>
 </x-admin-layout>

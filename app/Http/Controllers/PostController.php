@@ -9,14 +9,38 @@ use Illuminate\Support\Facades\Gate;
 
 class PostController extends Controller
 {
-    // Home page: the newest posts, 9 per page
-    public function index()
+    // Home page: the newest posts, 9 per page, with an optional search and category filter
+    public function index(Request $request)
     {
+        // Read the search form from the URL, e.g. /?search=git&category=3
+        // (null when the visitor didn't type or choose anything)
+        $search = $request->query('search');
+        $categoryId = $request->query('category');
+
         // with() loads all authors and categories at once (avoids the N+1 problem)
         // withCount('comments') adds $post->comments_count for the card
-        $posts = Post::with(['user', 'category'])->withCount('comments')->latest()->paginate(9);
+        $query = Post::with(['user', 'category'])->withCount('comments');
 
-        return view('home', ['posts' => $posts]);
+        // Only add a condition when the visitor actually searched or filtered
+        if ($search) {
+            // "like" with % on both sides means: the title CONTAINS the search text.
+            // Eloquent sends $search separately from the SQL, so it can never run as SQL (no SQL injection).
+            $query->where('title', 'like', '%' . $search . '%');
+        }
+
+        if ($categoryId) {
+            $query->where('category_id', $categoryId);
+        }
+
+        // withQueryString() keeps ?search=...&category=... in the page links (page 2, 3, ...)
+        $posts = $query->latest()->paginate(9)->withQueryString();
+
+        return view('home', [
+            'posts' => $posts,
+            'categories' => Category::orderBy('name')->get(),   // for the Category dropdown
+            'search' => $search,
+            'categoryId' => $categoryId,
+        ]);
     }
 
     // Show the "Write a New Article" form (not for admins)

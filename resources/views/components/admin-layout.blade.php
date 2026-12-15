@@ -26,12 +26,22 @@
                     <i class="bi bi-grid-1x2 me-2"></i> Dashboard
                 </a>
 
+                <a href="{{ route('admin.users.index') }}" class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
+                    <i class="bi bi-people me-2"></i> Users
+                </a>
+
+                <a href="{{ route('admin.posts.index') }}" class="nav-link {{ request()->routeIs('admin.posts.*') ? 'active' : '' }}">
+                    <i class="bi bi-file-text me-2"></i> Posts
+                </a>
+
+                <a href="{{ route('admin.comments.index') }}" class="nav-link {{ request()->routeIs('admin.comments.*') ? 'active' : '' }}">
+                    <i class="bi bi-chat-left-text me-2"></i> Comments
+                </a>
+
                 {{-- The * means "any route whose name starts with admin.categories." (the list AND the rename page) --}}
                 <a href="{{ route('admin.categories.index') }}" class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
                     <i class="bi bi-tags me-2"></i> Categories
                 </a>
-
-                {{-- Users and Posts links are added in Phase 5, when those pages exist --}}
             </nav>
 
             <!-- Bottom: back to the public site, and logout -->

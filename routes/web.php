@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Controllers\AdminCommentController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AdminPostController;
+use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\LoginController;
@@ -62,4 +65,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     // We don't need "create" (the add form is on the list page) or "show".
     // See them all with: php artisan route:list --path=admin
     Route::resource('categories', CategoryController::class)->except(['create', 'show']);
+
+    // Manage users, posts and comments: only the list page and delete.
+    // "only" is the opposite of "except".
+    Route::resource('users', AdminUserController::class)->only(['index', 'destroy']);
+    Route::resource('posts', AdminPostController::class)->only(['index', 'destroy']);
+    Route::resource('comments', AdminCommentController::class)->only(['index', 'destroy']);
 });

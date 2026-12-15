@@ -140,11 +140,17 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* ---------- 7. Admin layout ---------- */
-/* On large screens the sidebar has a fixed width (on phones it's full width, on top) */
+/* On large screens the sidebar has a fixed width and stays in place while the page scrolls.
+   (On phones it's full width, on top of the page.) */
 @media (min-width: 992px) {
     .admin-sidebar {
         width: 250px;
         flex-shrink: 0;
+        position: sticky;         /* stop moving when the page scrolls... */
+        top: 0;                   /* ...stuck to the very top of the screen */
+        height: 100vh;            /* exactly as tall as the screen (vh = viewport height) */
+        align-self: flex-start;   /* don't stretch to the full length of the page */
+        overflow-y: auto;         /* if the menu is ever taller than the screen, it gets its own scrollbar */
     }
 }
 
@@ -162,4 +168,33 @@ h1, h2, h3, h4, h5, h6,
 .admin-sidebar .nav-link.active {
     background-color: #00236F;
     color: #FFFFFF;
+}
+
+/* Dashboard statistics: the icon in a soft coloured square */
+.stat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 1.25rem;
+}
+
+.stat-icon-blue {
+    background-color: #E6EAF5;
+    color: #00236F;
+}
+
+.stat-icon-amber {
+    background-color: #FFEDE3;
+    color: #904D00;
+}
+
+/* ---------- 8. Navbar search box ---------- */
+/* A fixed width on large screens (on phones it fills the menu) */
+@media (min-width: 992px) {
+    .navbar-search {
+        width: 260px;
+    }
 }

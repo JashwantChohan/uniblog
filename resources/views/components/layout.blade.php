@@ -26,6 +26,22 @@
                         <a class="nav-link" href="/">Home</a>
                     </li>
 
+                    <!-- Categories dropdown. $navCategories comes from the view composer in AppServiceProvider. -->
+                    <li class="nav-item dropdown">
+                        {{-- data-bs-toggle="dropdown": Bootstrap's JavaScript opens the list (like data-bs-toggle="modal") --}}
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu">
+                            @foreach ($navCategories as $navCategory)
+                                <li>
+                                    {{-- Extra values in route() become the query string: /?category=3 --}}
+                                    <a class="dropdown-item" href="{{ route('home', ['category' => $navCategory->id]) }}">{{ $navCategory->name }}</a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </li>
+
                     <!-- Admin link: only administrators see it -->
                     @auth
                         @if (auth()->user()->isAdmin())
@@ -35,6 +51,14 @@
                         @endif
                     @endauth
                 </ul>
+
+                <!-- Search box: works from any page, sends you to the home page with ?search=... -->
+                <form method="GET" action="{{ route('home') }}" class="navbar-search me-lg-3 my-2 my-lg-0" role="search">
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text bg-surface border-end-0"><i class="bi bi-search"></i></span>
+                        <input class="form-control bg-surface border-start-0" type="search" name="search" value="{{ request('search') }}" placeholder="Search article titles..." aria-label="Search article titles">
+                    </div>
+                </form>
 
                 @auth
                     <!-- Logged in: show the user's picture and name, and a Logout button -->

@@ -17,9 +17,44 @@
         </div>
     </div>
 
-    <!-- Latest articles: 3 per row on desktop, 2 on tablet, 1 on mobile -->
-    <h2 class="h4 mb-4">Latest articles</h2>
+    <!-- Search and filter bar. A GET form: the choices appear in the URL, e.g. /?search=git&category=3 -->
+    <form method="GET" action="{{ route('home') }}" class="bg-surface rounded-3 p-3 mb-4">
+        <div class="row g-2 align-items-center">
+            <div class="col-md-8">
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                    <input type="search" class="form-control" name="search" value="{{ $search }}" placeholder="Search articles by title" aria-label="Search articles by title">
+                </div>
+            </div>
 
+            <div class="col-md-4 d-flex align-items-center gap-2">
+                <label for="category" class="small fw-bold mb-0">Category</label>
+                {{-- onchange="this.form.submit()": a tiny bit of JavaScript that sends the form as soon as you pick a category --}}
+                <select class="form-select" id="category" name="category" onchange="this.form.submit()">
+                    <option value="">All</option>
+                    @foreach ($categories as $category)
+                        <option value="{{ $category->id }}" @selected($categoryId == $category->id)>{{ $category->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+        </div>
+
+        {{-- Hidden button, so pressing Enter in the search box always sends the form --}}
+        <button type="submit" class="visually-hidden">Search</button>
+    </form>
+
+    <!-- Heading: "Latest articles", or the number of results when searching -->
+    @if ($search || $categoryId)
+        <div class="d-flex align-items-center gap-3 mb-4">
+            {{-- total() is the number of matching posts on ALL pages, not just this one --}}
+            <h2 class="h4 mb-0">{{ $posts->total() }} {{ Str::plural('article', $posts->total()) }} found</h2>
+            <a href="{{ route('home') }}" class="small">Clear</a>
+        </div>
+    @else
+        <h2 class="h4 mb-4">Latest articles</h2>
+    @endif
+
+    <!-- Article cards: 3 per row on desktop, 2 on tablet, 1 on mobile -->
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
         @forelse ($posts as $post)
             <div class="col">
@@ -28,8 +63,13 @@
         @empty
             <div class="w-100">
                 <div class="text-center py-5 bg-surface rounded-3">
-                    <p class="h5 mb-1">No articles yet</p>
-                    <p class="text-muted mb-0">Be the first to share something with other students!</p>
+                    @if ($search || $categoryId)
+                        <p class="h5 mb-1">No articles match your search</p>
+                        <p class="text-muted mb-0">Try another word or category.</p>
+                    @else
+                        <p class="h5 mb-1">No articles yet</p>
+                        <p class="text-muted mb-0">Be the first to share something with other students!</p>
+                    @endif
                 </div>
             </div>
         @endforelse
