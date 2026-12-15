@@ -15,7 +15,10 @@ class PostController extends Controller
         // Read the search form from the URL, e.g. /?search=git&category=3
         // (null when the visitor didn't type or choose anything)
         $search = $request->query('search');
-        $categoryId = $request->query('category');
+
+        // integer() turns the input into a whole number: "4" becomes 4, "abc" becomes 0 (= All).
+        // Converting input to the type we expect is an extra layer of safety.
+        $categoryId = $request->integer('category');
 
         // with() loads all authors and categories at once (avoids the N+1 problem)
         // withCount('comments') adds $post->comments_count for the card

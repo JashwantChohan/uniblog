@@ -27,15 +27,21 @@
                 </div>
             </div>
 
-            <div class="col-md-4 d-flex align-items-center gap-2">
-                <label for="category" class="small fw-bold mb-0">Category</label>
-                {{-- onchange="this.form.submit()": a tiny bit of JavaScript that sends the form as soon as you pick a category --}}
-                <select class="form-select" id="category" name="category" onchange="this.form.submit()">
-                    <option value="">All</option>
-                    @foreach ($categories as $category)
-                        <option value="{{ $category->id }}" @selected($categoryId == $category->id)>{{ $category->name }}</option>
-                    @endforeach
-                </select>
+            <div class="col-md-4">
+                {{-- visually-hidden: not shown on screen, but screen readers still read it for blind users --}}
+                <label for="category" class="visually-hidden">Category</label>
+
+                {{-- The same look as the search box: an icon on the left, the dropdown filling the rest --}}
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-tags"></i></span>
+                    {{-- onchange="this.form.submit()": a tiny bit of JavaScript that sends the form as soon as you pick a category --}}
+                    <select class="form-select" id="category" name="category" onchange="this.form.submit()">
+                        <option value="">All categories</option>
+                        @foreach ($categories as $category)
+                            <option value="{{ $category->id }}" @selected($categoryId == $category->id)>{{ $category->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
             </div>
         </div>
 

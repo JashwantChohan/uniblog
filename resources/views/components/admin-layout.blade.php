@@ -6,18 +6,34 @@
 </head>
 <body class="bg-surface">
 
-    {{-- Large screens: sidebar on the left, page on the right. Phones: sidebar on top. --}}
+    <!-- Phone top bar: logo and menu button (d-lg-none: hidden on large screens, where the sidebar is always visible).
+         sticky-top: it stays at the top of the screen while you scroll. -->
+    <nav class="navbar bg-white border-bottom sticky-top d-lg-none">
+        <div class="container-fluid">
+            <div class="d-flex align-items-center gap-2">
+                @include('partials.admin-brand')
+            </div>
+
+            {{-- data-bs-toggle="offcanvas": opens the sidebar below as a slide-in panel --}}
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-label="Open admin menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    {{-- Large screens: sidebar on the left, page on the right. --}}
     <div class="d-lg-flex min-vh-100">
 
-        <!-- Sidebar -->
-        <aside class="admin-sidebar bg-white border-end d-flex flex-column">
-            <!-- Logo and Admin badge -->
+        <!-- Sidebar.
+             offcanvas-lg: below large screens it's a hidden panel that slides in from the left (offcanvas-start);
+             from large screens up it's a normal sidebar. So it's written only once. -->
+        <aside class="admin-sidebar offcanvas-lg offcanvas-start bg-white border-end d-flex flex-column" tabindex="-1" id="adminSidebar" aria-label="Admin menu">
+            <!-- Logo, Admin badge, and a close button (phones only) -->
             <div class="d-flex align-items-center gap-2 p-3 border-bottom">
-                <a class="navbar-brand d-flex align-items-center gap-2 text-primary" href="{{ route('admin.dashboard') }}">
-                    <span class="brand-icon"><i class="bi bi-mortarboard-fill"></i></span>
-                    UniBlog
-                </a>
-                <span class="badge rounded-pill badge-soft">Admin</span>
+                @include('partials.admin-brand')
+
+                {{-- data-bs-dismiss="offcanvas" closes the panel. ms-auto pushes it to the right. --}}
+                <button type="button" class="btn-close ms-auto d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar" aria-label="Close"></button>
             </div>
 
             <!-- Menu. request()->routeIs() checks which page we're on, so its link gets the "active" colour. -->
@@ -44,8 +60,9 @@
                 </a>
             </nav>
 
-            <!-- Bottom: back to the public site, and logout -->
-            <div class="mt-auto p-3 border-top">
+            <!-- Bottom: back to the public site, and logout.
+                 The "nav" class gives these links the same padding as the menu above. -->
+            <div class="nav flex-column gap-1 mt-auto p-3 border-top">
                 <a href="{{ route('home') }}" class="nav-link">
                     <i class="bi bi-box-arrow-up-right me-2"></i> View site
                 </a>

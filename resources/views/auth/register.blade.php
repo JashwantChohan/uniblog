@@ -1,15 +1,16 @@
-<x-layout>
+{{-- x-simple-layout: no navbar, the card centred on the page (like the design) --}}
+<x-simple-layout>
     <div class="row justify-content-center">
         <div class="col-md-6 col-lg-5">
             <div class="card shadow-sm">
                 <div class="card-body p-4 p-md-5">
 
-                    <!-- Logo, title and subtitle -->
+                    <!-- Logo (a link to Home, because this page has no navbar), title and subtitle -->
                     <div class="text-center mb-4">
-                        <div class="d-inline-flex align-items-center gap-2 mb-3">
+                        <a href="{{ route('home') }}" class="d-inline-flex align-items-center gap-2 mb-3 text-decoration-none">
                             <span class="brand-icon"><i class="bi bi-mortarboard-fill"></i></span>
                             <span class="h5 mb-0 text-primary">UniBlog</span>
-                        </div>
+                        </a>
                         <h1 class="h3 mb-1">Join UniBlog</h1>
                         <p class="text-muted small mb-0">Create your account to publish articles and comment.</p>
                     </div>
@@ -56,6 +57,11 @@
                     </p>
                 </div>
             </div>
+
+            <!-- A way back to the site, since there is no navbar -->
+            <p class="text-center small mt-3 mb-0">
+                <a href="{{ route('home') }}" class="text-decoration-none"><i class="bi bi-arrow-left me-1"></i> Back to home</a>
+            </p>
         </div>
     </div>
-</x-layout>
+</x-simple-layout>

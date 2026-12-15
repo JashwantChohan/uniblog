@@ -100,7 +100,7 @@ h1, h2, h3, h4, h5, h6,
     font-weight: 700;
 }
 
-/* Soft amber pill badge, e.g. "Admin" (and category badges later) */
+/* Soft amber pill badge, e.g. "Admin" and the category badges */
 .badge-soft {
     background-color: #FFEDE3;
     color: #904D00;
@@ -140,8 +140,14 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* ---------- 7. Admin layout ---------- */
-/* On large screens the sidebar has a fixed width and stays in place while the page scrolls.
-   (On phones it's full width, on top of the page.) */
+/* Phones and tablets: the sidebar is a slide-in panel (offcanvas-lg), 280px wide */
+@media (max-width: 991.98px) {
+    .admin-sidebar {
+        --bs-offcanvas-width: 280px;
+    }
+}
+
+/* On large screens the sidebar has a fixed width and stays in place while the page scrolls */
 @media (min-width: 992px) {
     .admin-sidebar {
         width: 250px;
@@ -170,6 +176,30 @@ h1, h2, h3, h4, h5, h6,
     color: #FFFFFF;
 }
 
+/* Long text in admin tables (titles, comments): used together with Bootstrap's text-truncate,
+   which keeps it on one line and adds "...". This class says how wide it may get. */
+.cell-truncate {
+    max-width: 180px;   /* phones */
+}
+
+@media (min-width: 992px) {
+    .cell-truncate {
+        max-width: 320px;   /* large screens have more room */
+    }
+}
+
+/* Admin lists (Posts, Users, Comments): only the rows scroll, inside the table's box.
+   100vh = the full screen height, minus 16rem of room for the heading above and the page links below. */
+.table-scroll {
+    max-height: calc(100vh - 16rem);
+    overflow-y: auto;
+}
+
+/* Keep a line under the sticky header row (a normal table border would scroll away with the rows) */
+.table-scroll thead th {
+    box-shadow: inset 0 -1px 0 var(--bs-border-color);
+}
+
 /* Dashboard statistics: the icon in a soft coloured square */
 .stat-icon {
     display: inline-flex;
@@ -192,9 +222,134 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* ---------- 8. Navbar search box ---------- */
-/* A fixed width on large screens (on phones it fills the menu) */
+/* A fixed width on large screens (on phones and tablets it's hidden: the home page has its own search bar) */
 @media (min-width: 992px) {
     .navbar-search {
         width: 260px;
     }
+}
+
+/* ---------- 9. Phone menu (side panel) ---------- */
+/* The menu button: a soft blue ring when tapped, instead of Bootstrap's thick dark one */
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 35, 111, 0.15);
+}
+
+/* max-width: 991.98px means "smaller than large screens", exactly when the side panel is used.
+   So none of these rules change the desktop navbar. */
+@media (max-width: 991.98px) {
+    /* The panel: deep blue, white text, 280px wide.
+       Bootstrap reads its colours and sizes from these --bs-... variables, so changing them is enough. */
+    .offcanvas {
+        --bs-offcanvas-width: 280px;
+        --bs-offcanvas-bg: #00236F;
+        --bs-offcanvas-color: #FFFFFF;
+
+        /* The link colours inside the navbar (Bootstrap's own dark navbar uses the same trick) */
+        --bs-navbar-color: rgba(255, 255, 255, 0.8);
+        --bs-navbar-hover-color: #FFFFFF;
+        --bs-navbar-active-color: #FFFFFF;
+    }
+
+    /* Logo in the panel header: white square with a blue cap */
+    .offcanvas .navbar-brand {
+        color: #FFFFFF;
+    }
+
+    .offcanvas .brand-icon {
+        background-color: #FFFFFF;
+        color: #00236F;
+    }
+
+    /* Profile block at the top: white bold name, a line below it */
+    .navbar-profile,
+    .navbar-profile:hover {
+        color: #FFFFFF;
+    }
+
+    .navbar-profile {
+        font-weight: 700;
+        padding-bottom: 1rem;
+        margin-bottom: 0.75rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* The letter avatar in amber (our accent colour), so it stands out on the blue */
+    .navbar-profile .avatar-placeholder {
+        background-color: #FE932C;
+        color: #663500;
+    }
+
+    /* Menu links: full-width rows, a light background on hover and for the page you're on */
+    .offcanvas .nav-link {
+        padding: 0.6rem 0.75rem;
+        border-radius: 8px;
+    }
+
+    .offcanvas .nav-link:hover,
+    .offcanvas .nav-link.active {
+        background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Categories list inside the panel: no white box, just indented links under "Categories" */
+    .offcanvas .dropdown-menu {
+        --bs-dropdown-bg: transparent;
+        --bs-dropdown-border-width: 0;
+        --bs-dropdown-padding-y: 0;
+        --bs-dropdown-item-padding-x: 2.25rem;   /* lines up with the text after the icons */
+        --bs-dropdown-item-border-radius: 8px;
+        --bs-dropdown-link-color: rgba(255, 255, 255, 0.75);
+        --bs-dropdown-link-hover-color: #FFFFFF;
+        --bs-dropdown-link-hover-bg: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Bottom area (Logout, or Login + Register): a line above it */
+    .navbar-logout,
+    .navbar-guest {
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Full-width buttons: Logout alone, Login and Register half each */
+    .navbar-logout .btn {
+        width: 100%;
+    }
+
+    .navbar-guest .btn {
+        flex: 1;
+    }
+
+    /* Our blue buttons would be invisible on the blue panel, so they are white here */
+    .offcanvas .btn-outline-primary {
+        --bs-btn-color: #FFFFFF;
+        --bs-btn-border-color: rgba(255, 255, 255, 0.6);
+        --bs-btn-hover-color: #00236F;
+        --bs-btn-hover-bg: #FFFFFF;
+        --bs-btn-hover-border-color: #FFFFFF;
+        --bs-btn-active-color: #00236F;
+        --bs-btn-active-bg: #FFFFFF;
+        --bs-btn-active-border-color: #FFFFFF;
+    }
+
+    .offcanvas .btn-primary {
+        --bs-btn-color: #00236F;
+        --bs-btn-bg: #FFFFFF;
+        --bs-btn-border-color: #FFFFFF;
+        --bs-btn-hover-color: #00236F;
+        --bs-btn-hover-bg: #E6EAF5;
+        --bs-btn-hover-border-color: #E6EAF5;
+        --bs-btn-active-color: #00236F;
+        --bs-btn-active-bg: #E6EAF5;
+        --bs-btn-active-border-color: #E6EAF5;
+    }
+}
+
+/* ---------- 10. Pagination ---------- */
+.pagination {
+    margin-bottom: 0;   /* remove the hidden space Bootstrap adds under every list, so the buttons line up with the text */
+
+    /* The active page in our deep blue instead of Bootstrap's bright default blue */
+    --bs-pagination-active-bg: #00236F;
+    --bs-pagination-active-border-color: #00236F;
+    --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(0, 35, 111, 0.15);
 }

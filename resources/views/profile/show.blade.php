@@ -21,9 +21,10 @@
                     </p>
                 </div>
 
-                <!-- Only the owner of this profile sees the Edit button -->
+                <!-- Only the owner of this profile sees the Edit button.
+                     text-nowrap: keep "Edit Profile" on one line. flex-shrink-0: don't let the long bio squeeze the button. -->
                 @if (auth()->id() === $user->id)
-                    <a href="{{ route('profile.edit') }}" class="btn btn-outline-primary">
+                    <a href="{{ route('profile.edit') }}" class="btn btn-outline-primary text-nowrap flex-shrink-0">
                         <i class="bi bi-pencil me-1"></i> Edit Profile
                     </a>
                 @endif

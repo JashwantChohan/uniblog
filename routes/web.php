@@ -28,7 +28,10 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [RegisterController::class, 'store']);
 
     Route::get('/login', [LoginController::class, 'create'])->name('login');
-    Route::post('/login', [LoginController::class, 'store']);
+
+    // throttle:5,1 = at most 5 login attempts per minute from the same visitor.
+    // The 6th gets "429 Too Many Requests" for the rest of that minute. This stops bots guessing passwords.
+    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:5,1');
 });
 
 // ---------- Only for logged-in users ----------

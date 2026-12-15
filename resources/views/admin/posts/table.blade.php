@@ -1,9 +1,11 @@
 {{-- The posts table, used on TWO pages, so it's written only once:
      the dashboard (5 newest posts) and the Posts page (all posts, with page links).
      Each page includes it and passes its own $posts. --}}
-<div class="table-responsive">
+{{-- table-scroll (uniblog.css): the rows scroll inside this box instead of the whole page.
+     sticky-top on <thead>: the header row stays visible while the rows scroll under it. --}}
+<div class="table-responsive table-scroll">
     <table class="table align-middle mb-0">
-        <thead class="table-light small">
+        <thead class="table-light small sticky-top">
             <tr>
                 <th class="ps-4">Title</th>
                 <th>Author</th>
@@ -16,7 +18,11 @@
         <tbody>
             @forelse ($posts as $post)
                 <tr>
-                    <td class="ps-4 fw-bold">{{ Str::limit($post->title, 60) }}</td>
+                    <td class="ps-4 fw-bold">
+                        {{-- text-truncate: one line, "..." where it doesn't fit. cell-truncate (uniblog.css) sets the width.
+                             title="...": hover to see the full title in a small tooltip. --}}
+                        <div class="text-truncate cell-truncate" title="{{ $post->title }}">{{ $post->title }}</div>
+                    </td>
                     <td class="text-nowrap">{{ $post->user->name }}</td>
                     <td><span class="badge rounded-pill badge-soft">{{ $post->category->name }}</span></td>
                     <td>{{ $post->comments_count }}</td>

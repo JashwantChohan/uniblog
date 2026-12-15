@@ -1,6 +1,6 @@
 <x-admin-layout>
     <h1 class="h2 mb-1">Dashboard</h1>
-    <p class="text-muted mb-4">Overview of student activity, published articles, and moderation queues.</p>
+    <p class="text-muted mb-4">Overview of users, articles, comments and categories.</p>
 
     <!-- Statistics: 1 per row on phones, 2 on tablets, 4 on large screens -->
     <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 mb-4">
@@ -22,7 +22,10 @@
     <div class="card shadow-sm overflow-hidden">
         <div class="d-flex align-items-center justify-content-between p-4 border-bottom">
             <h2 class="h5 mb-0">Recent Posts</h2>
-            <a href="{{ route('admin.posts.index') }}" class="small">View all</a>
+            {{-- Still a link (it opens a page), just styled like the "View" buttons in the table --}}
+            <a href="{{ route('admin.posts.index') }}" class="btn btn-outline-primary btn-sm">
+                View all <i class="bi bi-arrow-right ms-1"></i>
+            </a>
         </div>
 
         {{-- The same table as the Posts page, with only the 5 newest posts --}}

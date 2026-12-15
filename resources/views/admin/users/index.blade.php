@@ -3,9 +3,10 @@
     <p class="text-muted mb-4">Everyone with a UniBlog account (the admin account isn't listed).</p>
 
     <div class="card shadow-sm overflow-hidden">
-        <div class="table-responsive">
+        {{-- table-scroll + sticky-top: only the rows scroll, the header row stays (see admin/posts/table) --}}
+        <div class="table-responsive table-scroll">
             <table class="table align-middle mb-0">
-                <thead class="table-light small">
+                <thead class="table-light small sticky-top">
                     <tr>
                         <th class="ps-4">User</th>
                         <th>Email</th>
@@ -56,10 +57,12 @@
                 </tbody>
             </table>
         </div>
-    </div>
 
-    <!-- Page links -->
-    <div class="d-flex justify-content-center mt-4">
-        {{ $users->links() }}
+        {{-- Page links, stuck to the bottom of the table. Only when there is more than one page. --}}
+        @if ($users->hasPages())
+            <div class="border-top px-4 py-3">
+                {{ $users->links() }}
+            </div>
+        @endif
     </div>
 </x-admin-layout>

@@ -75,7 +75,9 @@ class DemoSeeder extends Seeder
             // A fixed pattern instead of random choices, so running the seeder again
             // finds the same comments (and firstOrCreate creates nothing new).
             // % means "remainder": 0 % 4 = 0, 1 % 4 = 1, ... 4 % 4 = 0 again.
-            $howMany = $postNumber % 4;   // 0, 1, 2, 3, 0, 1, 2, 3, ...
+            // Each author's posts are listed newest first, so their NEWEST post
+            // gets 3 comments, then 2, 1 and 0 (the home page shows the newest posts first).
+            $howMany = 3 - ($postNumber % 4);   // 3, 2, 1, 0, 3, 2, 1, 0, ...
 
             for ($i = 0; $i < $howMany; $i++) {
                 // A few hours after the post was published
